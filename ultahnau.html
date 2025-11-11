@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Naura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cake-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .cake {
+            width: 300px;
+            height: 350px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .layer {
+            width: 100%;
+            height: 80px;
+            border-radius: 10px;
+            position: absolute;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .layer1 {
+            background: linear-gradient(to bottom, #ff6b9d, #c44569);
+            bottom: 0;
+            height: 100px;
+        }
+
+        .layer2 {
+            background: linear-gradient(to bottom, #feca57, #ee5a6f);
+            bottom: 95px;
+            width: 90%;
+            left: 5%;
+            height: 90px;
+        }
+
+        .layer3 {
+            background: linear-gradient(to bottom, #48dbfb, #0abde3);
+            bottom: 180px;
+            width: 80%;
+            left: 10%;
+            height: 80px;
+        }
+
+        .frosting {
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            top: -7px;
+        }
+
+        .candle-holder {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 40px;
+            align-items: flex-end;
+        }
+
+        .candle-wrapper {
+            position: relative;
+        }
+
+        .candle {
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(to bottom, #ff6b6b, #ee5a6f);
+            border-radius: 3px;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .wick {
+            width: 3px;
+            height: 8px;
+            background: #333;
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .flame {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 28px;
+            background: radial-gradient(ellipse at center, #ffff00 0%, #ff6600 50%, transparent 70%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s infinite alternate;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+
+        .flame.blown {
+            opacity: 0;
+            animation: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        .number {
+            position: absolute;
+            font-size: 80px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .blow-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .blow-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .blow-button:active {
+            transform: translateY(0);
+        }
+
+        .blow-button.hidden {
+            display: none;
+        }
+
+        .message {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin-top: 30px;
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .message h1 {
+            font-size: 48px;
+            color: #fff;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .message p {
+            font-size: 24px;
+            color: #ffe66d;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .decoration {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        .layer1 .decoration:nth-child(2) { top: 30px; left: 20px; }
+        .layer1 .decoration:nth-child(3) { top: 30px; right: 20px; }
+        .layer1 .decoration:nth-child(4) { top: 50px; left: 50px; }
+        .layer1 .decoration:nth-child(5) { top: 50px; right: 50px; }
+
+        .layer2 .decoration:nth-child(2) { top: 25px; left: 30px; background: #ff6b9d; }
+        .layer2 .decoration:nth-child(3) { top: 25px; right: 30px; background: #ff6b9d; }
+        .layer2 .decoration:nth-child(4) { top: 45px; left: 60px; background: #ff6b9d; }
+
+        .layer3 .decoration:nth-child(2) { top: 20px; left: 40px; background: #feca57; }
+        .layer3 .decoration:nth-child(3) { top: 20px; right: 40px; background: #feca57; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cake-wrapper">
+            <div class="cake">
+                <div class="candle-holder">
+                    <div class="candle-wrapper">
+                        <div class="candle">
+                            <div class="wick"></div>
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+                    <div class="candle-wrapper">
+                        <div class="candle">
+                            <div class="wick"></div>
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="layer layer3">
+                    <div class="frosting"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                </div>
+                
+                <div class="layer layer2">
+                    <div class="frosting"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                </div>
+                
+                <div class="layer layer1">
+                    <div class="frosting"></div>
+                    <div class="number">21</div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                    <div class="decoration"></div>
+                </div>
+            </div>
+        </div>
+
+        <button class="blow-button" id="blowBtn">🎂 Tiup Lilin 🎂</button>
+
+        <div class="message" id="message">
+            <h1>🎉 Selamat Ulang Tahun ke-21 🎉</h1>
+            <p>NAURA KAYLA NOVRIANDA</p>
+        </div>
+    </div>
+
+    <script>
+        const blowBtn = document.getElementById('blowBtn');
+        const message = document.getElementById('message');
+        const flames = document.querySelectorAll('.flame');
+
+        blowBtn.addEventListener('click', function() {
+            // Matikan lilin
+            flames.forEach(flame => {
+                flame.classList.add('blown');
+            });
+
+            // Sembunyikan tombol
+            blowBtn.classList.add('hidden');
+
+            // Tampilkan pesan setelah delay
+            setTimeout(() => {
+                message.classList.add('show');
+                createConfetti();
+            }, 500);
+        });
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#feca57', '#48dbfb', '#ff6348', '#1dd1a1', '#f368e0', '#ffe66d'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                    confetti.style.height = confetti.style.width;
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
